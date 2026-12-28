@@ -14,7 +14,7 @@ jobs:
           unzip -o nfc-player-app.zip -d src-zip
           npx --yes create-expo-app@latest build-app --template blank-typescript@sdk-57
           cd build-app
-          npx expo install expo-router expo-constants expo-linking expo-status-bar react-native-safe-area-context react-native-screens react-native-nfc-manager expo-audio expo-sqlite expo-document-picker expo-file-system expo-keep-awake expo-asset
+          npx expo install expo-router expo-constants expo-linking expo-status-bar react-native-safe-area-context react-native-screens react-native-nfc-manager expo-audio expo-sqlite expo-document-picker expo-file-system expo-keep-awake expo-asset react-native-reanimated react-native-worklets react-native-gesture-handler
           npm pkg set main=expo-router/entry
           rm -f App.tsx index.ts
           cp -r ../src-zip/app ../src-zip/src ../src-zip/app.json ../src-zip/eas.json .
