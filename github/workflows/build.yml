@@ -1,0 +1,27 @@
+name: Build APK
+on: workflow_dispatch
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Create project
+        run: |
+          unzip -o nfc-player-app.zip -d src-zip
+          npx --yes create-expo-app@latest build-app --template blank-typescript@sdk-57
+          cd build-app
+          npx expo install expo-router expo-constants expo-linking expo-status-bar react-native-safe-area-context react-native-screens react-native-nfc-manager expo-audio expo-sqlite expo-document-picker expo-file-system expo-keep-awake
+          npm pkg set main=expo-router/entry
+          rm -f App.tsx index.ts
+          cp -r ../src-zip/app ../src-zip/src ../src-zip/app.json ../src-zip/eas.json .
+          npx expo prebuild --platform android
+      - name: Build
+        run: cd build-app/android && ./gradlew assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nfc-player-apk
+          path: build-app/android/app/build/outputs/apk/release/app-release.apk
