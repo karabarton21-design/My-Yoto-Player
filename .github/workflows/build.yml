@@ -1,5 +1,7 @@
 name: Build APK
 on: workflow_dispatch
+permissions:
+  contents: read
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -14,10 +16,10 @@ jobs:
           unzip -o nfc-player-app.zip -d src-zip
           npx --yes create-expo-app@latest build-app --template blank-typescript@sdk-57
           cd build-app
-          npx expo install expo-router expo-constants expo-linking expo-status-bar react-native-safe-area-context react-native-screens react-native-nfc-manager expo-audio expo-sqlite expo-document-picker expo-file-system expo-keep-awake expo-asset react-native-reanimated react-native-worklets react-native-gesture-handler
+          npx expo install expo-router expo-constants expo-linking expo-status-bar react-native-safe-area-context react-native-screens react-native-nfc-manager expo-audio expo-sqlite expo-document-picker expo-file-system expo-keep-awake expo-asset react-native-reanimated react-native-worklets react-native-gesture-handler expo-build-properties expo-print expo-sharing
           npm pkg set main=expo-router/entry
           rm -f App.tsx index.ts
-          cp -r ../src-zip/app ../src-zip/src ../src-zip/app.json ../src-zip/eas.json .
+          cp -r ../src-zip/app ../src-zip/src ../src-zip/modules ../src-zip/app.json ../src-zip/eas.json .
           npx expo prebuild --platform android
       - name: Build
         run: cd build-app/android && ./gradlew assembleRelease
